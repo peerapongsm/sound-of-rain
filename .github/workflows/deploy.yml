@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install
+      # npm bug #4828: Windows-generated lockfile omits linux optional deps (rolldown native binding)
+      - run: rm -f package-lock.json && npm install
       - run: npm test
       - run: npm run build
       - run: touch out/.nojekyll
