@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { Bai_Jamjuree, Mitr } from "next/font/google";
 import "./globals.css";
+
+const baiJamjuree = Bai_Jamjuree({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const mitr = Mitr({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "เสียงฝนเมืองไทย",
@@ -8,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="th" className={`${baiJamjuree.variable} ${mitr.variable}`}>
       <head>
         <script
           defer

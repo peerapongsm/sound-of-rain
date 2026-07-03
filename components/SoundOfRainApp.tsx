@@ -115,34 +115,41 @@ export default function SoundOfRainApp() {
 
   return (
     <>
-      <RainScene intensity={intensity} roof={roof} nightMode={crickets} />
+      <RainScene intensity={intensity} roof={roof} nightMode={crickets} thunder={thunder} />
 
-      <div className="play-button-wrap">
-        <button type="button" className="play-button" onClick={togglePlay} aria-pressed={playing}>
-          {playing ? "⏸" : "▶"}
-        </button>
+      <div className="app-foreground">
+        <div className="play-button-wrap">
+          <button
+            type="button"
+            className={`play-button${playing ? " playing" : ""}`}
+            onClick={togglePlay}
+            aria-pressed={playing}
+          >
+            {playing ? "⏸" : "▶"}
+          </button>
+        </div>
+
+        <Controls
+          intensity={intensity}
+          onIntensityChange={setIntensity}
+          roof={roof}
+          onRoofChange={setRoof}
+          thunder={thunder}
+          onThunderChange={setThunder}
+          crickets={crickets}
+          onCricketsChange={setCrickets}
+          volume={volume}
+          onVolumeChange={setVolume}
+          sleepMinutes={sleepMinutes}
+          onSleepSelect={handleSleepSelect}
+          onSleepCancel={handleSleepCancel}
+          sleepRemainingLabel={sleepRemainingLabel}
+        />
+
+        <p className="note">
+          หมายเหตุ: บางเครื่อง/บางเบราว์เซอร์อาจหยุดเล่นเสียงเมื่อล็อกหน้าจอหรือสลับแอป — ไม่รับประกันการเล่นเบื้องหลัง 100%
+        </p>
       </div>
-
-      <Controls
-        intensity={intensity}
-        onIntensityChange={setIntensity}
-        roof={roof}
-        onRoofChange={setRoof}
-        thunder={thunder}
-        onThunderChange={setThunder}
-        crickets={crickets}
-        onCricketsChange={setCrickets}
-        volume={volume}
-        onVolumeChange={setVolume}
-        sleepMinutes={sleepMinutes}
-        onSleepSelect={handleSleepSelect}
-        onSleepCancel={handleSleepCancel}
-        sleepRemainingLabel={sleepRemainingLabel}
-      />
-
-      <p className="note">
-        หมายเหตุ: บางเครื่อง/บางเบราว์เซอร์อาจหยุดเล่นเสียงเมื่อล็อกหน้าจอหรือสลับแอป — ไม่รับประกันการเล่นเบื้องหลัง 100%
-      </p>
     </>
   );
 }
