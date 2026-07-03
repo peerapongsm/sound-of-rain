@@ -34,6 +34,7 @@ body {
   color: var(--foreground);
   line-height: 1.6;
   min-height: 100vh;
+  text-wrap: pretty;
 }
 
 button {
@@ -326,20 +327,28 @@ header.app-header p {
 
 /* --- controls --- */
 
+/* The lifted panel: one cohesive, clearly-opaque surface housing every
+   control, so "the app" reads as distinct from "the sky scene" behind it. */
 .control-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  background: linear-gradient(165deg, rgba(35, 30, 62, 0.88) 0%, rgba(16, 14, 28, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  backdrop-filter: blur(32px) saturate(165%);
+  -webkit-backdrop-filter: blur(32px) saturate(165%);
+  box-shadow: 0 30px 90px rgba(4, 3, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+/* Inner sections of the panel — a light tint + hairline border is enough
+   contrast now that the panel itself carries the opaque surface. */
 .glass-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: var(--glass-shadow);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
 }
 
 .control-group {
@@ -505,6 +514,7 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.78rem;
   color: var(--muted);
   text-align: center;
+  text-wrap: balance;
 }
 
 .note {
@@ -513,6 +523,15 @@ input[type="range"]::-moz-range-thumb {
   text-align: center;
   line-height: 1.6;
   letter-spacing: 0.01em;
+  max-width: 46ch;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+@supports (text-wrap: pretty) {
+  .note {
+    text-wrap: pretty;
+  }
 }
 
 footer.app-footer {
@@ -538,4 +557,56 @@ footer.app-footer {
 
 .method-content ul {
   padding-left: 20px;
+}
+
+/* --- desktop: use the width instead of stretching the phone layout --- */
+
+@media (min-width: 1024px) {
+  main {
+    max-width: 900px;
+    padding: 56px 40px 88px;
+    gap: 40px;
+  }
+
+  header.app-header h1 {
+    font-size: 2.1rem;
+  }
+
+  header.app-header p {
+    font-size: 0.95rem;
+  }
+
+  .app-foreground {
+    gap: 40px;
+  }
+
+  .play-button-wrap {
+    padding: 20px 0 12px;
+  }
+
+  .play-button {
+    width: 216px;
+    height: 216px;
+    font-size: 3.2rem;
+  }
+
+  .control-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+    padding: 30px;
+  }
+
+  /* Intensity slider, volume slider and the sleep-timer group each keep the
+     full width; the roof selector and sound-effect toggles pair up in the
+     row between them so desktop actually uses the available width. */
+  .control-stack > *:nth-child(1),
+  .control-stack > *:nth-child(4),
+  .control-stack > *:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .note {
+    max-width: 46ch;
+  }
 }
